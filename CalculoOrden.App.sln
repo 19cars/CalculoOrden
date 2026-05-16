@@ -1,0 +1,53 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.6.11806.211 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{0AF1768D-50BC-4A1C-9C81-BB767F737CCE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CalculoOrden.Api", "src\CalculoOrden.Api\CalculoOrden.Api.csproj", "{C6163FB8-D57F-47F3-AD0B-45C42C956E8A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CalculoOrden.Application", "src\CalculoOrden.Application\CalculoOrden.Application.csproj", "{DAB06835-B0FA-405C-80F4-1745E13BBD9A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CalculoOrden.Infrastructure", "src\CalculoOrden.Infrastructure\CalculoOrden.Infrastructure.csproj", "{5A612598-B270-4304-B2DC-A08E9580000C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{DF5F3CFF-83D8-4A10-A590-BA9279F19A9F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CalculoOrden.Tests", "test\CalculoOrden.Tests\CalculoOrden.Tests.csproj", "{091D4535-0EAB-43F7-BF5E-3A9320788CDC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C6163FB8-D57F-47F3-AD0B-45C42C956E8A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C6163FB8-D57F-47F3-AD0B-45C42C956E8A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C6163FB8-D57F-47F3-AD0B-45C42C956E8A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C6163FB8-D57F-47F3-AD0B-45C42C956E8A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DAB06835-B0FA-405C-80F4-1745E13BBD9A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DAB06835-B0FA-405C-80F4-1745E13BBD9A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DAB06835-B0FA-405C-80F4-1745E13BBD9A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DAB06835-B0FA-405C-80F4-1745E13BBD9A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5A612598-B270-4304-B2DC-A08E9580000C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A612598-B270-4304-B2DC-A08E9580000C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A612598-B270-4304-B2DC-A08E9580000C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A612598-B270-4304-B2DC-A08E9580000C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{091D4535-0EAB-43F7-BF5E-3A9320788CDC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{091D4535-0EAB-43F7-BF5E-3A9320788CDC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{091D4535-0EAB-43F7-BF5E-3A9320788CDC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{091D4535-0EAB-43F7-BF5E-3A9320788CDC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{C6163FB8-D57F-47F3-AD0B-45C42C956E8A} = {0AF1768D-50BC-4A1C-9C81-BB767F737CCE}
+		{DAB06835-B0FA-405C-80F4-1745E13BBD9A} = {0AF1768D-50BC-4A1C-9C81-BB767F737CCE}
+		{5A612598-B270-4304-B2DC-A08E9580000C} = {0AF1768D-50BC-4A1C-9C81-BB767F737CCE}
+		{091D4535-0EAB-43F7-BF5E-3A9320788CDC} = {DF5F3CFF-83D8-4A10-A590-BA9279F19A9F}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {88333589-4CE8-452D-BCBF-4102CB4B9E9A}
+	EndGlobalSection
+EndGlobal

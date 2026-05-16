@@ -1,0 +1,53 @@
+using System.Text.Json.Serialization;
+using CalculoOrden.Infrastructure.Contratos;
+using CalculoOrden.Infrastructure;
+using CalculoOrden.Api.Seguridad;
+using CalculoOrden.Application;
+using Microsoft.EntityFrameworkCore;
+
+var constructor = WebApplication.CreateBuilder(args);
+
+var cadenaLectura = Environment.GetEnvironmentVariable("CATALOGO_CADENA_POSTGRES_LECTURA")
+    ?? Environment.GetEnvironmentVariable("CATALOGO_CADENA_POSTGRES")
+    ?? constructor.Configuration.GetConnectionString("Lectura")
+    ?? throw new InvalidOperationException(
+        "Configure PostgreSQL: ConnectionStrings:Lectura en appsettings o CATALOGO_CADENA_POSTGRES / CATALOGO_CADENA_POSTGRES_LECTURA.");
+
+constructor.Logging.ClearProviders();
+constructor.Logging.AddSimpleConsole(opciones =>
+{
+    opciones.TimestampFormat = "yyyy-MM-dd HH:mm:ss ";
+    opciones.SingleLine = true;
+});
+
+constructor.Services.AddDbContext<LecturaContexto>(opciones =>
+    opciones.UseNpgsql(cadenaLectura));
+
+constructor.Services.AddScoped<ProcesadorValidacionOrden>();
+
+constructor.Services.ConfigureHttpJsonOptions(opciones =>
+{
+    opciones.SerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase;
+    opciones.SerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+});
+
+var aplicacion = constructor.Build();
+
+aplicacion.UseMiddleware<FiltroClaveInternaMiddleware>();
+
+aplicacion.MapPost("/interno/ordenes/validar-y-calcular", async (
+        SolicitudValidacionOrdenInterna solicitud,
+        ProcesadorValidacionOrden procesador,
+        CancellationToken cancelacion) =>
+{
+    var resultado = await procesador.ProcesarAsync(solicitud, cancelacion);
+    return resultado.Exito
+        ? Results.Ok(resultado)
+        : Results.BadRequest(resultado);
+})
+    .WithName("ValidarYCalcularOrdenInterno")
+    .WithTags("interno");
+
+aplicacion.Run();
+
+public partial class Program;
