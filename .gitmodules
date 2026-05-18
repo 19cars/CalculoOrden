@@ -1,0 +1,3 @@
+[submodule "src/CalculoOrden.Infrastructure/shared/ContratosInternos"]
+	path = src/CalculoOrden.Infrastructure/shared/ContratosInternos
+	url = https://github.com/19cars/GestionOrden.ContratosInternos.git

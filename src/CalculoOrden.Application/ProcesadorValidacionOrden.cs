@@ -1,4 +1,4 @@
-using CalculoOrden.Infrastructure.Contratos;
+using GestionOrden.ContratosInternos.Ordenes;
 using CalculoOrden.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 

@@ -1,5 +1,5 @@
 using System.Text.Json.Serialization;
-using CalculoOrden.Infrastructure.Contratos;
+using GestionOrden.ContratosInternos.Ordenes;
 using CalculoOrden.Infrastructure;
 using CalculoOrden.Api.Seguridad;
 using CalculoOrden.Application;
