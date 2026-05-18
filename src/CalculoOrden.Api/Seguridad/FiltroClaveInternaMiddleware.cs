@@ -18,11 +18,11 @@ public sealed class FiltroClaveInternaMiddleware
 
     public async Task InvokeAsync(HttpContext contexto)
     {
-        //if (contexto.Request.Path.StartsWithSegments("/interno/salud", StringComparison.OrdinalIgnoreCase))
-        //{
-        //    await _siguiente(contexto);
-        //    return;
-        //}
+        if (contexto.Request.Path.StartsWithSegments("/interno/salud", StringComparison.OrdinalIgnoreCase))
+        {
+            await _siguiente(contexto);
+            return;
+        }
 
         var nombreCabecera = _configuracion["SeguridadInterna:NombreCabeceraClave"] ?? "X-Clave-Interna";
         var valorEsperado = _configuracion["SeguridadInterna:ValorClave"];

@@ -35,6 +35,10 @@ var aplicacion = constructor.Build();
 
 aplicacion.UseMiddleware<FiltroClaveInternaMiddleware>();
 
+aplicacion.MapGet("/interno/salud", () => Results.Ok(new { estado = "ok", servicio = "servicio-interno-ordenes" }))
+    .WithName("SaludInterno")
+    .WithTags("interno");
+
 aplicacion.MapPost("/interno/ordenes/validar-y-calcular", async (
         SolicitudValidacionOrdenInterna solicitud,
         ProcesadorValidacionOrden procesador,
