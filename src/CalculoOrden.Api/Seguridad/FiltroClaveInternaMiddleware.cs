@@ -3,7 +3,7 @@ namespace CalculoOrden.Api.Seguridad;
 public sealed class FiltroClaveInternaMiddleware
 {
     private readonly RequestDelegate _siguiente;
-    private readonly IConfiguration _configuracion;
+    //private readonly IConfiguration _configuracion;
     private readonly ILogger<FiltroClaveInternaMiddleware> _logger;
 
     public FiltroClaveInternaMiddleware(
@@ -12,7 +12,7 @@ public sealed class FiltroClaveInternaMiddleware
         ILogger<FiltroClaveInternaMiddleware> logger)
     {
         _siguiente = siguiente;
-        _configuracion = configuracion;
+        //_configuracion = configuracion;
         _logger = logger;
     }
 
@@ -24,8 +24,8 @@ public sealed class FiltroClaveInternaMiddleware
             return;
         }
 
-        var nombreCabecera = _configuracion["SeguridadInterna:NombreCabeceraClave"] ?? "X-Clave-Interna";
-        var valorEsperado = _configuracion["SeguridadInterna:ValorClave"];
+        var nombreCabecera = Environment.GetEnvironmentVariable("NOMBRE-CABECERA-CLAVE") ?? "X-Clave-Interna";
+        var valorEsperado = Environment.GetEnvironmentVariable("VALOR-CABECERA-CLAVE");
 
         if (string.IsNullOrWhiteSpace(valorEsperado))
         {

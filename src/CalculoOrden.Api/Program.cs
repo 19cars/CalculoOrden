@@ -4,10 +4,13 @@ using CalculoOrden.Infrastructure;
 using CalculoOrden.Api.Seguridad;
 using CalculoOrden.Application;
 using Microsoft.EntityFrameworkCore;
+using CalculoOrden.Api.Extensions;
+
+DotEnvExtensions.LoadDotEnv();
 
 var constructor = WebApplication.CreateBuilder(args);
 
-var cadenaLectura = Environment.GetEnvironmentVariable("CATALOGO_CADENA_POSTGRES_LECTURA")
+var cadenaLectura = Environment.GetEnvironmentVariable("DB-CONNECTION")
     ?? Environment.GetEnvironmentVariable("CATALOGO_CADENA_POSTGRES")
     ?? constructor.Configuration.GetConnectionString("Lectura")
     ?? throw new InvalidOperationException(
